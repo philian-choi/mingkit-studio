@@ -265,22 +265,22 @@ export function ScriptEditorModal({
         </div>
 
         {/* Footer */}
-        <div className="h-16 px-6 bg-zinc-900 border-t border-zinc-800 flex items-center justify-between">
-          <div className="text-xs text-zinc-400">
+        <div className="h-16 px-6 bg-zinc-900 border-t border-zinc-800 flex items-center justify-between gap-4">
+          <div className="text-xs text-zinc-400 truncate">
             * '저장 및 Vercel 배포'를 누르면 즉시 GitHub에 커밋되어 Vercel 프로덕션 빌드가 시작됩니다.
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 shrink-0">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition-colors cursor-pointer"
+              className="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
               취소
             </button>
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="flex items-center space-x-2 px-5 py-2 rounded bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-700 text-black font-bold text-xs transition-colors cursor-pointer"
+              className="flex items-center space-x-2 px-5 py-2 rounded bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-700 text-black font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
             >
               {isSaving ? (
                 <>

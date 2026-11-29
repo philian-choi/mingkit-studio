@@ -386,12 +386,12 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
       </div>
 
       {/* Bottom Floating Control Console */}
-      <footer className="h-16 px-4 bg-[#121215] border-t border-zinc-800 flex items-center justify-between z-20">
+      <footer className="h-16 px-4 bg-[#121215] border-t border-zinc-800 flex items-center justify-between gap-2 overflow-x-auto z-20">
         {/* Left: Playback & Speed Controls */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-3 shrink-0">
           <button
             onClick={() => setIsPlaying((p) => !p)}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-md font-bold text-xs cursor-pointer transition-colors ${
+            className={`flex items-center space-x-2 px-4 py-2 rounded-md font-bold text-xs cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
               isPlaying
                 ? 'bg-amber-500 text-black hover:bg-amber-400'
                 : 'bg-zinc-800 text-zinc-100 hover:bg-zinc-700 border border-zinc-700'
@@ -412,14 +412,14 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
 
           <button
             onClick={handleResetScroll}
-            className="p-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs cursor-pointer border border-zinc-700"
+            className="p-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs cursor-pointer border border-zinc-700 shrink-0"
             title="처음으로 되감기"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
 
           {/* Speed adjuster */}
-          <div className="flex items-center space-x-2 bg-zinc-900 px-3 py-1.5 rounded border border-zinc-800 text-xs">
+          <div className="flex items-center space-x-2 bg-zinc-900 px-3 py-1.5 rounded border border-zinc-800 text-xs shrink-0 whitespace-nowrap">
             <span className="text-zinc-400 font-medium">속도:</span>
             <input
               type="range"
@@ -427,7 +427,7 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
               max={120}
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
-              className="w-24 accent-amber-500 cursor-pointer"
+              className="w-20 sm:w-24 accent-amber-500 cursor-pointer"
             />
             <span className="font-mono font-bold text-amber-400 w-10 text-right">
               {speed}px
@@ -436,8 +436,8 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
         </div>
 
         {/* Center: Font Size & Presets */}
-        <div className="hidden md:flex items-center space-x-3">
-          <div className="flex items-center space-x-2 bg-zinc-900 px-3 py-1.5 rounded border border-zinc-800 text-xs">
+        <div className="hidden lg:flex items-center space-x-3 shrink-0">
+          <div className="flex items-center space-x-2 bg-zinc-900 px-3 py-1.5 rounded border border-zinc-800 text-xs whitespace-nowrap">
             <Type className="w-3.5 h-3.5 text-zinc-400" />
             <span className="text-zinc-400">크기:</span>
             <button
@@ -457,11 +457,11 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
         </div>
 
         {/* Right: Toggle Options */}
-        <div className="flex items-center space-x-2 text-xs">
+        <div className="flex items-center space-x-2 text-xs shrink-0">
           {/* Eye-line guide toggle */}
           <button
             onClick={() => setShowEyeLine((prev) => !prev)}
-            className={`flex items-center space-x-1 px-2.5 py-1.5 rounded border cursor-pointer transition-colors ${
+            className={`flex items-center space-x-1 px-2.5 py-1.5 rounded border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
               showEyeLine
                 ? 'bg-amber-500/10 text-amber-400 border-amber-500/40'
                 : 'bg-zinc-900 text-zinc-400 border-zinc-800'
@@ -475,7 +475,7 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
           {/* Mirror toggle for teleprompter glass */}
           <button
             onClick={() => setIsMirrored((prev) => !prev)}
-            className={`flex items-center space-x-1 px-2.5 py-1.5 rounded border cursor-pointer transition-colors ${
+            className={`flex items-center space-x-1 px-2.5 py-1.5 rounded border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
               isMirrored
                 ? 'bg-amber-500/10 text-amber-400 border-amber-500/40'
                 : 'bg-zinc-900 text-zinc-400 border-zinc-800'
@@ -489,7 +489,7 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
           {/* Remove periods toggle */}
           <button
             onClick={() => setRemovePeriods((prev) => !prev)}
-            className={`flex items-center space-x-1 px-2.5 py-1.5 rounded border cursor-pointer transition-colors ${
+            className={`flex items-center space-x-1 px-2.5 py-1.5 rounded border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
               removePeriods
                 ? 'bg-amber-500/10 text-amber-400 border-amber-500/40'
                 : 'bg-zinc-900 text-zinc-400 border-zinc-800'
