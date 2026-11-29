@@ -257,33 +257,33 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
       className="fixed inset-0 z-50 bg-[#09090b] text-white flex flex-col select-none overflow-hidden"
     >
       {/* Top Header Bar */}
-      <header className="h-14 px-4 bg-[#121215] border-b border-zinc-800 flex items-center justify-between z-20">
-        <div className="flex items-center space-x-3">
-          <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500 text-black">
+      <header className="h-14 px-3 sm:px-4 bg-[#121215] border-b border-zinc-800 flex items-center justify-between gap-2 z-20">
+        <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
+          <span className="px-2 py-0.5 rounded text-[11px] sm:text-xs font-bold bg-amber-500 text-black shrink-0">
             EP {episode.number}
           </span>
-          <div className="flex flex-col">
-            <span className="font-bold text-sm text-zinc-100 truncate max-w-[280px] sm:max-w-md">
-              {episode.restaurant} — {episode.title}
+          <div className="flex flex-col min-w-0">
+            <span className="font-bold text-xs sm:text-sm text-zinc-100 truncate max-w-[110px] sm:max-w-[240px] md:max-w-md">
+              {episode.restaurant}
             </span>
-            <span className="text-[11px] text-zinc-400">
-              낭독 {episode.narrationCharCount.toLocaleString()}자 | 목표 러닝타임: 약 {episode.estimatedTime}
+            <span className="text-[10px] sm:text-[11px] text-zinc-400 truncate hidden xs:inline">
+              낭독 {episode.narrationCharCount.toLocaleString()}자 | 약 {episode.estimatedTime}
             </span>
           </div>
         </div>
 
         {/* Recording & Timer Section */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 sm:space-x-4 shrink-0">
           {/* VU Meter & Record Button */}
-          <div className="flex items-center space-x-2 bg-zinc-900 px-3 py-1.5 rounded-md border border-zinc-800">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 bg-zinc-900 px-2 sm:px-3 py-1.5 rounded-md border border-zinc-800 text-xs">
             {isRecording ? (
               <>
-                <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-xs font-mono font-bold text-red-400">
-                  REC {formatTime(recordingTime)} (Take {takeCount})
+                <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shrink-0" />
+                <span className="text-[11px] sm:text-xs font-mono font-bold text-red-400 whitespace-nowrap">
+                  REC {formatTime(recordingTime)}
                 </span>
                 {/* Visual Mic Meter */}
-                <div className="w-16 h-2 bg-zinc-800 rounded overflow-hidden flex items-center">
+                <div className="w-10 sm:w-16 h-2 bg-zinc-800 rounded overflow-hidden flex items-center shrink-0">
                   <div
                     className="h-full bg-emerald-500 transition-all duration-75"
                     style={{ width: `${micVolume}%` }}
@@ -300,10 +300,10 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
             ) : (
               <button
                 onClick={startRecording}
-                className="flex items-center space-x-1.5 text-xs font-bold text-red-400 hover:text-red-300 transition-colors cursor-pointer"
+                className="flex items-center space-x-1 sm:space-x-1.5 text-[11px] sm:text-xs font-bold text-red-400 hover:text-red-300 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Mic className="w-3.5 h-3.5 text-red-500" />
-                <span>녹음 시작 (Take {takeCount})</span>
+                <Mic className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                <span>녹음 (Take {takeCount})</span>
               </button>
             )}
           </div>
@@ -312,18 +312,18 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
           {recordedAudioUrl && !isRecording && (
             <button
               onClick={downloadRecording}
-              className="flex items-center space-x-1 px-2.5 py-1.5 rounded bg-emerald-600/20 text-emerald-400 border border-emerald-500/40 text-xs font-medium hover:bg-emerald-600/30 transition-colors cursor-pointer"
+              className="flex items-center space-x-1 px-2 py-1.5 rounded bg-emerald-600/20 text-emerald-400 border border-emerald-500/40 text-xs font-medium hover:bg-emerald-600/30 transition-colors cursor-pointer"
               title="최근 녹음 음원 다운로드"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Take {takeCount - 1} 저장</span>
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">다운</span>
             </button>
           )}
 
           {/* Fullscreen & Close */}
           <button
             onClick={toggleFullscreen}
-            className="p-1.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs cursor-pointer"
+            className="p-1.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs cursor-pointer hidden sm:block"
             title="전체화면 전환"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -364,7 +364,8 @@ export function TeleprompterModal({ episode, onClose }: TeleprompterModalProps) 
         {/* Scrollable Script Canvas */}
         <div
           ref={scrollAreaRef}
-          className={`prompter-scroll w-full max-w-4xl h-full overflow-y-auto px-8 sm:px-16 py-[40vh] transition-transform ${
+          onClick={() => setIsPlaying((p) => !p)}
+          className={`prompter-scroll w-full max-w-4xl h-full overflow-y-auto px-4 sm:px-12 md:px-16 py-[25vh] sm:py-[40vh] transition-transform cursor-pointer ${
             isMirrored ? 'teleprompter-mirrored' : ''
           }`}
           style={{

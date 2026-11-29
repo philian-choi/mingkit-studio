@@ -14,6 +14,7 @@ export interface Episode {
   markdown: string;
   narration: string;
   updatedAt?: string;
+  youtubeUrl?: string | null;
 }
 
 export type CategoryFilter = 

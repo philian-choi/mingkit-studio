@@ -30,14 +30,14 @@ export function Navbar({
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-base tracking-tight text-zinc-900 dark:text-white">
+              <span className="font-extrabold text-sm sm:text-base tracking-tight text-zinc-900 dark:text-white">
                 MINGKIT STUDIO
               </span>
               <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
                 PROMPTER
               </span>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">밍킷 푸드 다큐멘터리 대본 아카이브 & 녹음 스튜디오</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:block">밍킷 푸드 다큐멘터리 대본 아카이브 & 녹음 스튜디오</p>
           </div>
         </div>
 

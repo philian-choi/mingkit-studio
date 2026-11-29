@@ -256,7 +256,7 @@ export default function EditEpisodeClient({ id }: { id: string }) {
           </div>
 
           {/* Right: Actions */}
-          <div className="flex items-center space-x-2.5 shrink-0">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -269,27 +269,27 @@ export default function EditEpisodeClient({ id }: { id: string }) {
             {/* Launch Prompter Button */}
             <button
               onClick={() => setIsPrompterOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-amber-600 dark:text-amber-400 text-xs font-bold border border-zinc-200 dark:border-zinc-700 transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-amber-600 dark:text-amber-400 text-xs font-bold border border-zinc-200 dark:border-zinc-700 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Play className="w-3.5 h-3.5 fill-amber-500" />
-              <span>프롬프터에서 읽기</span>
+              <Play className="w-3.5 h-3.5 fill-amber-500 shrink-0" />
+              <span>프롬프터<span className="hidden sm:inline">에서 읽기</span></span>
             </button>
 
             {/* Save & Deploy to Vercel */}
             <button
               onClick={handleSaveAndDeploy}
               disabled={isSaving}
-              className="flex items-center space-x-2 px-4 py-1.5 rounded bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-400 text-black font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center space-x-1.5 sm:space-x-2 px-3 sm:px-4 py-1.5 rounded bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-400 text-black font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
             >
               {isSaving ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Vercel 배포 트리거 중...</span>
+                  <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
+                  <span>배포 중...</span>
                 </>
               ) : (
                 <>
-                  <Save className="w-4 h-4" />
-                  <span>저장 및 Vercel 자동 배포</span>
+                  <Save className="w-4 h-4 shrink-0" />
+                  <span>저장<span className="hidden sm:inline"> 및 Vercel 배포</span></span>
                 </>
               )}
             </button>
@@ -573,7 +573,7 @@ export default function EditEpisodeClient({ id }: { id: string }) {
           </div>
 
           {/* Document Sheet Canvas (Word Paper Style, NO SHADOWS) */}
-          <div className="min-h-[70vh] rounded-xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-8 sm:p-14 transition-colors">
+          <div className="min-h-[70vh] rounded-xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 p-4 sm:p-8 md:p-14 transition-colors">
             {activeTab === 'rich' ? (
               <div
                 ref={editorRef}

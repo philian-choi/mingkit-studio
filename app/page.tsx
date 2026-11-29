@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { Episode, CategoryFilter } from '@/types';
 import { loadEpisodes } from '@/lib/storage';
 import { Navbar } from '@/components/Navbar';
-import { FeaturedEpisodes } from '@/components/FeaturedEpisodes';
 import { EpisodeCard } from '@/components/EpisodeCard';
 import { TeleprompterModal } from '@/components/TeleprompterModal';
 import { Search } from 'lucide-react';
@@ -103,42 +102,50 @@ export default function Home() {
         onToggleTheme={toggleTheme}
       />
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {/* Featured Section (Ep43, Ep42, Ep41) */}
-        <FeaturedEpisodes
-          episodes={episodes}
-          onOpenPrompter={(ep) => setPrompterEpisode(ep)}
-          onEditScript={(ep) => router.push(`/edit/${ep.id}`)}
-        />
-
+      {/* Main Container - Fully optimized for iPhone, iPad and Desktop */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Search & Category Filter Section */}
-        <div className="mb-6 space-y-4">
+        <div className="mb-5 sm:mb-6 space-y-3 sm:space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
               <input
                 type="text"
-                placeholder="식당명, 지역(여의도, 마포, 삿포로 등), 대본 내용 검색..."
+                placeholder="식당명, 지역(여의도, 마포, 삿포로 등) 검색..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-lg bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-amber-500 outline-none transition-colors"
+                className="w-full pl-9 pr-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 text-xs sm:text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-amber-500 outline-none transition-colors"
               />
             </div>
 
-            <span className="text-xs text-zinc-500">
-              검색 결과: <strong className="text-zinc-800 dark:text-zinc-200">{filteredEpisodes.length}개</strong> 에피소드
-            </span>
+            {/* YouTube Channel Banner Link & Count */}
+            <div className="flex items-center justify-between sm:justify-end space-x-3 text-xs">
+              <a
+                href="https://www.youtube.com/@mink-it"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-red-600/10 hover:bg-red-600/20 text-red-600 dark:text-red-400 border border-red-500/30 font-semibold transition-colors cursor-pointer"
+              >
+                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>@mink-it 채널</span>
+              </a>
+
+              <span className="text-zinc-500 text-[11px] sm:text-xs">
+                총 <strong className="text-zinc-800 dark:text-zinc-200">{filteredEpisodes.length}편</strong>
+              </span>
+            </div>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 prompter-scroll">
+          {/* Category Filter Pills - Touch friendly */}
+          <div className="flex items-center space-x-1.5 overflow-x-auto pb-1.5 prompter-scroll -mx-3 px-3 sm:mx-0 sm:px-0">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border min-h-[32px] ${
                   selectedCategory === cat
                     ? 'bg-amber-500 text-black border-amber-500 font-bold'
                     : 'bg-white dark:bg-[#121215] text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
@@ -150,8 +157,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* All Episodes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* All Episodes Grid - Fully responsive for iPhone (1 col), iPad (2 cols), Desktop (3 cols) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {filteredEpisodes.map((ep) => (
             <EpisodeCard
               key={ep.id}
@@ -170,9 +177,9 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 py-8 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] text-center text-xs text-zinc-500 transition-colors">
+      <footer className="mt-12 py-6 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] text-center text-xs text-zinc-500 transition-colors">
         <p className="mb-1 font-semibold text-zinc-700 dark:text-zinc-400">MINGKIT FOOD DOCUMENTARY STUDIO</p>
-        <p>43 Episodes Archive • Live Teleprompter & Voice Recording • Automatic Vercel Pipeline</p>
+        <p>43 Episodes Archive • Live Teleprompter & Recording • YouTube @mink-it</p>
       </footer>
 
       {/* Teleprompter Modal */}
