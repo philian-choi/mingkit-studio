@@ -1,15 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Episode, CategoryFilter } from '@/types';
-import { loadEpisodes, syncAndDeployEpisode } from '@/lib/storage';
+import { loadEpisodes } from '@/lib/storage';
 import { Navbar } from '@/components/Navbar';
 import { FeaturedEpisodes } from '@/components/FeaturedEpisodes';
 import { EpisodeCard } from '@/components/EpisodeCard';
 import { TeleprompterModal } from '@/components/TeleprompterModal';
-import { ScriptEditorModal } from '@/components/ScriptEditorModal';
 import { Search } from 'lucide-react';
-import confetti from 'canvas-confetti';
 
 const CATEGORIES: CategoryFilter[] = [
   '전체',
@@ -22,6 +21,7 @@ const CATEGORIES: CategoryFilter[] = [
 ];
 
 export default function Home() {
+  const router = useRouter();
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,13 +30,8 @@ export default function Home() {
   // Theme State (Dark / Light)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
-  // Modals
+  // Prompter Modal
   const [prompterEpisode, setPrompterEpisode] = useState<Episode | null>(null);
-  const [editorEpisode, setEditorEpisode] = useState<Episode | null>(null);
-
-  // Deployment Status
-  const [deployStatus, setDeployStatus] = useState<string>('');
-  const [isDeploying, setIsDeploying] = useState<boolean>(false);
 
   useEffect(() => {
     setEpisodes(loadEpisodes());
@@ -98,81 +93,12 @@ export default function Home() {
     });
   }, [episodes, selectedCategory, searchQuery]);
 
-  // Handle Save & Deploy
-  const handleSaveEpisode = async (updated: Episode) => {
-    setIsDeploying(true);
-    setDeployStatus('GitHub 커밋 및 Vercel 배포 트리거 중...');
-
-    const res = await syncAndDeployEpisode(updated, episodes);
-
-    // Update state
-    setEpisodes((prev) => {
-      const idx = prev.findIndex((e) => e.id === updated.id);
-      if (idx >= 0) {
-        const next = [...prev];
-        next[idx] = updated;
-        return next;
-      }
-      return [updated, ...prev];
-    });
-
-    if (res.success) {
-      setDeployStatus(res.message);
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.8 },
-      });
-      setTimeout(() => {
-        setIsDeploying(false);
-      }, 3000);
-    } else {
-      setDeployStatus('배포 실패: ' + res.message);
-      setIsDeploying(false);
-    }
-
-    return res;
-  };
-
-  // Create new script template
-  const handleNewScript = () => {
-    const nextNumber = episodes.length > 0 ? Math.max(...episodes.map((e) => e.number)) + 1 : 44;
-    const newEp: Episode = {
-      id: `ep${nextNumber}`,
-      number: nextNumber,
-      title: `Ep${nextNumber}. 신규 식당/바 탐방 — 밍킷 미식 다큐멘터리`,
-      restaurant: `신규 식당`,
-      location: `서울`,
-      category: `미식 다큐`,
-      hook: `첫 5초 시청자를 사로잡는 강력한 훅 문장을 작성하세요`,
-      charCount: 0,
-      narrationCharCount: 0,
-      estimatedTime: '3분 00초',
-      featured: false,
-      tags: ['신규', '밍킷'],
-      markdown: `# Ep${nextNumber}. 신규 에피소드\n\n대본 내용을 입력하세요.`,
-      narration: `여기에 나레이션 녹음용 텍스트를 입력하세요 마침표 없이 리듬감 있게 발화하도록 작성합니다`,
-    };
-
-    setEditorEpisode(newEp);
-  };
-
-  if (!mounted) {
-    return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
-        <div className="text-zinc-500 text-sm font-medium">밍킷 스튜디오 로딩 중...</div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col transition-colors">
       {/* Top Navbar */}
       <Navbar
         totalCount={episodes.length}
-        onNewScript={handleNewScript}
-        deployStatus={deployStatus}
-        isDeploying={isDeploying}
+        onNewScript={() => router.push('/edit/new')}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -183,7 +109,7 @@ export default function Home() {
         <FeaturedEpisodes
           episodes={episodes}
           onOpenPrompter={(ep) => setPrompterEpisode(ep)}
-          onEditScript={(ep) => setEditorEpisode(ep)}
+          onEditScript={(ep) => router.push(`/edit/${ep.id}`)}
         />
 
         {/* Search & Category Filter Section */}
@@ -231,7 +157,7 @@ export default function Home() {
               key={ep.id}
               episode={ep}
               onOpenPrompter={(e) => setPrompterEpisode(e)}
-              onEditScript={(e) => setEditorEpisode(e)}
+              onEditScript={(e) => router.push(`/edit/${e.id}`)}
             />
           ))}
         </div>
@@ -254,20 +180,6 @@ export default function Home() {
         <TeleprompterModal
           episode={prompterEpisode}
           onClose={() => setPrompterEpisode(null)}
-        />
-      )}
-
-      {/* Script Editor Modal */}
-      {editorEpisode && (
-        <ScriptEditorModal
-          episode={editorEpisode}
-          allEpisodes={episodes}
-          onClose={() => setEditorEpisode(null)}
-          onSave={handleSaveEpisode}
-          onLaunchPrompter={(ep) => {
-            setEditorEpisode(null);
-            setPrompterEpisode(ep);
-          }}
         />
       )}
     </div>
