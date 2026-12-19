@@ -7,9 +7,16 @@ export function getInitialEpisodes(): Episode[] {
   return initialEpisodesData as Episode[];
 }
 
+function parseTime(iso?: string): number {
+  if (!iso) return 0;
+  const ts = Date.parse(iso);
+  return Number.isNaN(ts) ? 0 : ts;
+}
+
 export function loadEpisodes(): Episode[] {
+  const bundled = initialEpisodesData as Episode[];
   if (typeof window === 'undefined') {
-    return initialEpisodesData as Episode[];
+    return bundled;
   }
 
   try {
@@ -17,14 +24,24 @@ export function loadEpisodes(): Episode[] {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        const merged = new Map<string, Episode>();
+        for (const ep of bundled) {
+          merged.set(ep.id, ep);
+        }
+        for (const localEp of parsed as Episode[]) {
+          const bundledEp = merged.get(localEp.id);
+          if (!bundledEp || parseTime(localEp.updatedAt) > parseTime(bundledEp.updatedAt)) {
+            merged.set(localEp.id, localEp);
+          }
+        }
+        return Array.from(merged.values()).sort((a, b) => (b.number ?? 0) - (a.number ?? 0));
       }
     }
   } catch (err) {
     console.error('Failed to load local episodes override:', err);
   }
 
-  return initialEpisodesData as Episode[];
+  return bundled;
 }
 
 export function saveEpisodesLocally(episodes: Episode[]) {
